@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyrohealthcare — Licensed Pharmacy & Live Medicine Availability</title>
+  <meta name="description" content="Zyrohealthcare — Verified pharmacy licenses, registered pharmacist on duty, live medicine stock & slots, transparent PTR/PTC pricing, and counter QR portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Clean Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name" id="hdrFirmName">Zyrohealthcare</div>
+          <div class="brand-sub"><span class="verified-dot"></span><span id="hdrLicenseMini">DL: UP/LKO/20/2024/018472</span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#inventory">Medicines &amp; Slots</a>
+        <a href="#licenses">Licenses</a>
+        <a href="#qr">Counter QR</a>
+        <a href="#mr">MR Desk</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-soft btn-sm hide-sm" id="openRxModalBtn">Rx Enquiry</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openAdminBtn">Manage Store</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg class="menu-ico-open" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-ico-close" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-popover-backdrop" id="navPopoverBackdrop"></div>
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Quick Menu">
+      <div class="popover-head">
+        <span>Quick Menu</span>
+        <span class="popover-live"><span class="verified-dot"></span>Open</span>
+      </div>
+      <div class="popover-links">
+        <a href="#inventory">
+          <span class="popover-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+          <span class="popover-txt"><strong>Medicines &amp; Slots</strong><small>Search live stock &amp; racks</small></span>
+          <span class="popover-arr">›</span>
+        </a>
+        <a href="#licenses">
+          <span class="popover-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <span class="popover-txt"><strong>Licenses &amp; Pharmacist</strong><small>Form 20/21 &amp; supervision</small></span>
+          <span class="popover-arr">›</span>
+        </a>
+        <a href="#qr">
+          <span class="popover-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>
+          <span class="popover-txt"><strong>Counter QR Standee</strong><small>Print or download QR</small></span>
+          <span class="popover-arr">›</span>
+        </a>
+        <a href="#mr">
+          <span class="popover-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <span class="popover-txt"><strong>MR Desk</strong><small>Book visiting slot</small></span>
+          <span class="popover-arr">›</span>
+        </a>
+        <a href="#safety">
+          <span class="popover-ico safety"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="popover-txt"><strong>PvPI Helpline</strong><small>1800-180-3024 (Toll-free)</small></span>
+          <span class="popover-arr">›</span>
+        </a>
+      </div>
+      <div class="popover-foot">
+        <button type="button" class="btn btn-soft btn-sm" id="popoverRxBtn" style="flex:1;">Rx Enquiry</button>
+        <button type="button" class="btn btn-primary btn-sm" id="popoverManageBtn" style="flex:1;">Manage Store</button>
+      </div>
+    </nav>
+
+  <main id="top">
+    <!-- Clean, Focused Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="verified-pill">
+              <span class="pulse-dot"></span>
+              <span>FSDA Licensed Pharmacy • Live Stock Portal</span>
+            </div>
+
+            <h1 id="heroTitle">Zyro<span>healthcare</span></h1>
+            <p class="hero-lead">
+              Check real-time medicine availability, exact store rack slots, verified Drug Licenses, and transparent pricing — updated weekly under government pharmacy guidelines.
+            </p>
+
+            <div class="hero-licenses">
+              <div class="lic-box">
+                <div class="lic-label">Retail License (Form 20 / 21)</div>
+                <div class="lic-val mono" id="heroDlRetail">UP/LKO/20/2024/018472</div>
+              </div>
+              <div class="lic-box">
+                <div class="lic-label">Wholesale License (20B / 21B)</div>
+                <div class="lic-val mono" id="heroDlWholesale">UP/LKO/20B/2024/009314</div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#inventory" class="btn btn-primary btn-lg">Check Medicine Slots</a>
+              <button type="button" class="btn btn-secondary btn-lg" id="heroViewCertBtn">View License</button>
+            </div>
+
+            <div class="hero-info">
+              <span id="heroTimings">Open Daily • 8:00 AM – 10:30 PM</span>
+              <span class="dot-sep">•</span>
+              <span id="heroColdTemp">Cold Chain: 4.2°C Active</span>
+              <span class="dot-sep">•</span>
+              <span>PvPI ADR: <strong class="mono">1800-180-3024</strong></span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-photo">
+              <img src="assets/pharmacy-hero.jpg" alt="Zyrohealthcare modern licensed pharmacy interior" />
+              <div class="hero-qr" id="heroQrFloat" title="View printable QR standee">
+                <div id="heroQrMount"></div>
+                <span>Scan Portal</span>
+              </div>
+            </div>
+
+            <div class="pharm-strip">
+              <div id="heroPharmAvatarWrap"></div>
+              <div class="pharm-strip-text">
+                <div class="pharm-strip-top">
+                  <strong id="heroPharmName">Vikramaditya Sharma, B.Pharm</strong>
+                  <span class="on-duty">On Duty</span>
+                </div>
+                <div class="pharm-strip-sub">Registered Pharmacist • <span class="mono" id="heroPharmReg">UPPC-104892</span></div>
+              </div>
+              <a href="#licenses" class="btn btn-soft btn-sm">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medicines & Slots Section (Core Focus) -->
+    <section class="section" id="inventory">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Available Medicines &amp; Slots</h2>
+            <p class="section-sub">
+              Last synced: <strong class="mono" id="lastSyncLabel">28 Dec 2026, 09:30 AM IST</strong> • <span id="resultsMeta">Showing 18 medicines</span>
+            </p>
+          </div>
+          <div class="head-controls">
+            <div class="seg-toggle" role="group" aria-label="Pricing View">
+              <button type="button" id="modeHospitalBtn" class="active">PTR / PTC View</button>
+              <button type="button" id="modeRetailBtn">Simple View</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="stock-card">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="stockSearch" placeholder="Search medicine name, salt, company, or slot (e.g. Dolo, Rack B-07)..." autocomplete="off" />
+            </div>
+            <select id="filterCategory" class="select-input" aria-label="Category">
+              <option value="">All Categories</option>
+            </select>
+            <select id="filterSchedule" class="select-input" aria-label="Schedule">
+              <option value="">All Schedules</option>
+              <option value="OTC">OTC</option>
+              <option value="H">Schedule H (Rx)</option>
+              <option value="H1">Schedule H1</option>
+            </select>
+            <select id="filterStatus" class="select-input" aria-label="Status">
+              <option value="">All Stock</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+            <div class="seg-toggle" role="group" aria-label="Layout">
+              <button type="button" id="viewTableBtn" class="active">Table</button>
+              <button type="button" id="viewCardsBtn">Cards</button>
+            </div>
+          </div>
+
+          <!-- Compact Rack/Slot Filter Bar -->
+          <div class="slot-bar" id="slotBar"></div>
+
+          <div id="inventoryMount"></div>
+        </div>
+
+        <p class="rx-note">
+          <strong>Prescription Rule:</strong> Schedule H &amp; H1 medicines are dispensed only against a valid doctor's prescription verified by our registered pharmacist at the counter.
+        </p>
+      </div>
+    </section>
+
+    <!-- Licenses & Pharmacist (Clean 2-Column) -->
+    <section class="section section-white" id="licenses">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Licenses &amp; Registered Pharmacist</h2>
+            <p class="section-sub">Official credentials displayed per Drugs &amp; Cosmetics Rules, 1945 and State FDA directives.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="viewCertBtn">View Certificate</button>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Drug License Details</h3>
+            <div class="kv-list" id="licenseDetailsMount"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Pharmacist On Duty</h3>
+            <div class="pharm-card-lg">
+              <div id="compPharmAvatarWrap"></div>
+              <div>
+                <span class="on-duty" style="margin-bottom:6px;">Active Supervision</span>
+                <div class="pharm-lg-name" id="compPharmName">Vikramaditya Sharma, B.Pharm</div>
+                <div class="pharm-lg-sub" id="compPharmCouncil">Uttar Pradesh State Pharmacy Council</div>
+                <div class="pharm-lg-reg mono" id="compPharmReg">UPPC-104892</div>
+              </div>
+            </div>
+            <div class="kv-list" id="pharmacistDetailsMount"></div>
+          </div>
+        </div>
+
+        <div class="compliance-strip">
+          <div class="comp-item"><strong>✓ Form 35 Book</strong><span id="chkInspection">Maintained on-site</span></div>
+          <div class="comp-item"><strong>✓ Schedule H1 Register</strong><span id="chkH1">Retained 3 years</span></div>
+          <div class="comp-item"><strong>✓ Expired Quarantine</strong><span id="chkQuarantine">Segregated "Not for Sale"</span></div>
+          <div class="comp-item"><strong>✓ Cold Chain 2°C–8°C</strong><span>Continuously monitored</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Counter QR Standee & PvPI Safety Side-by-Side (Super Clear!) -->
+    <section class="section" id="qr">
+      <div class="container">
+        <div class="qr-safety-grid">
+          <!-- Counter QR -->
+          <div class="standee-box" id="standeePrintCard">
+            <div class="standee-top">
+              <div>
+                <div class="kicker">Billing Counter QR</div>
+                <h2 id="standeeFirmName">Zyrohealthcare</h2>
+                <p class="standee-dl mono" id="standeeDlText">DL: UP/LKO/20/2024/018472</p>
+                <p class="standee-sub" id="standeePharmText">Pharmacist: Vikramaditya Sharma (UPPC-104892)</p>
+                <div class="standee-btns no-print">
+                  <button type="button" class="btn btn-primary btn-sm" id="printStandeeBtn">Print Standee</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="downloadQrSvgBtn">Download QR</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="copyPortalUrlBtn">Copy Link</button>
+                </div>
+              </div>
+              <div class="qr-frame">
+                <div id="standeeQrMount"></div>
+                <span>Scan Stock &amp; License</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PvPI Helpline -->
+          <div class="pvpi-box" id="safety">
+            <div class="pvpi-left">
+              <div class="kicker light">CDSCO / IPC Safety Helpline</div>
+              <h3>Report Medicine Side Effects (PvPI)</h3>
+              <p>Toll-free Adverse Drug Reaction helpline available in 10 Indian languages (Mon–Fri, 9:00 AM – 5:30 PM).</p>
+              <a href="tel:18001803024" class="pvpi-tel mono">1800-180-3024</a>
+            </div>
+            <div class="qr-frame">
+              <div id="pvpiQrMount"></div>
+              <span>ADR Helpline QR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean MR & Trade Desk -->
+    <section class="section section-white" id="mr">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Medical Representative (MR) &amp; Trade Desk</h2>
+            <p class="section-sub">Book a visit slot for product detailing, stock replenishment, or institutional rate contracts.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Visiting Hours</h3>
+            <div id="mrSlotsMount"></div>
+            <div class="trade-meta">
+              <strong>B2B Verification:</strong> Wholesale DL <span class="mono" id="mrWholesaleDl">UP/LKO/20B/2024/009314</span> • GSTIN <span class="mono" id="mrGst">09AABFZ4821M1Z7</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Book MR Visit</h3>
+            <form id="mrForm" class="form-grid">
+              <div class="form-field">
+                <label for="mrName">Name *</label>
+                <input type="text" id="mrName" required placeholder="Full name" />
+              </div>
+              <div class="form-field">
+                <label for="mrCompany">Company / Division *</label>
+                <input type="text" id="mrCompany" required placeholder="e.g. Cipla Cardiac" />
+              </div>
+              <div class="form-field">
+                <label for="mrPhone">Mobile *</label>
+                <input type="tel" id="mrPhone" required placeholder="+91 98XXX XXXXX" />
+              </div>
+              <div class="form-field">
+                <label for="mrPurpose">Purpose *</label>
+                <select id="mrPurpose" required>
+                  <option value="New Product Detailing">New Product Detailing</option>
+                  <option value="PTR / Scheme Offer">PTR / Scheme Offer</option>
+                  <option value="Replenishment / Expiry Return">Replenishment / Expiry Return</option>
+                  <option value="Hospital Rate Contract">Hospital Rate Contract</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="mrSlot">Preferred Slot *</label>
+                <select id="mrSlot" required></select>
+              </div>
+              <div class="form-field full">
+                <label for="mrNotes">Notes (Optional)</label>
+                <input type="text" id="mrNotes" placeholder="Product list or rate sheet details..." />
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="ftr-brand" id="ftrFirmName">Zyrohealthcare</strong>
+        <p id="ftrAddress">Shop No. 14–15, Ground Floor, Vishwas Khand Complex, Gomti Nagar, Lucknow, UP – 226010</p>
+        <p class="ftr-dl">DL: <span class="mono" id="ftrDl">UP/LKO/20/2024/018472</span> • Grievance: <span id="ftrGrievance">Ananya Mishra</span></p>
+      </div>
+      <div class="ftr-links">
+        <div>
+          <h4>Official Portals</h4>
+          <a href="https://cdsco.gov.in" target="_blank" rel="noopener">CDSCO</a>
+          <a href="https://fsdaup.gov.in" target="_blank" rel="noopener">UP FSDA</a>
+          <a href="https://ipc.gov.in" target="_blank" rel="noopener">IPC / PvPI</a>
+          <a href="https://janaushadhi.gov.in" target="_blank" rel="noopener">Jan Aushadhi</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <span class="mono" id="ftrPhone">+91 98390 12345</span>
+          <span id="ftrEmail">info@zyrohealthcare.in</span>
+          <span>ADR: <strong class="mono" style="color:#6ee7b7;">1800-180-3024</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Zyrohealthcare. All rights reserved.</span>
+      <span>Drugs &amp; Cosmetics Act, 1940 &amp; Rules, 1945 Compliant</span>
+    </div>
+  </footer>
+
+  <!-- Drug License Certificate Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="certModalTitle">Drug License Certificate Summary</h3>
+        <button type="button" class="icon-btn" data-close-modal="certModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cert-sheet" id="certSheetPrint">
+          <div class="cert-head">
+            <div class="kicker">State Food Safety &amp; Drug Administration</div>
+            <h4>Form 20 &amp; Form 21 — Drug License Summary</h4>
+            <div style="font-size:12px; color:var(--ink-muted);" id="certAuthority">Lucknow Division, Uttar Pradesh</div>
+          </div>
+          <div class="kv-list" id="certBodyMount"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="certModal">Close</button>
+        <button type="button" class="btn btn-primary" id="printCertBtn">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prescription Enquiry Modal -->
+  <div class="modal-backdrop" id="rxModal" role="dialog" aria-modal="true" aria-labelledby="rxModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="rxModalTitle">Medicine &amp; Prescription Enquiry</h3>
+        <button type="button" class="icon-btn" data-close-modal="rxModal" aria-label="Close">✕</button>
+      </div>
+      <form id="rxForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="rxMedicine">Medicine / Slot *</label>
+              <input type="text" id="rxMedicine" required placeholder="e.g. Augmentin 625 Duo (Rack B-04)" />
+            </div>
+            <div class="form-field">
+              <label for="rxPatient">Patient Name *</label>
+              <input type="text" id="rxPatient" required placeholder="Full name" />
+            </div>
+            <div class="form-field">
+              <label for="rxPhone">Mobile Number *</label>
+              <input type="tel" id="rxPhone" required placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div class="form-field full">
+              <label for="rxDoctor">Doctor Name &amp; Reg. No. (For Rx Medicines)</label>
+              <input type="text" id="rxDoctor" placeholder="e.g. Dr. Mehta (UPMC-44210)" />
+            </div>
+            <div class="form-field full">
+              <label for="rxFile">Prescription Image / PDF (Optional)</label>
+              <input type="file" id="rxFile" accept="image/*,.pdf" />
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--ink-muted); margin:12px 0 0;">
+            Prescription medicines are dispensed at the counter only after pharmacist verification.
+          </p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close-modal="rxModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clean Store Management Drawer -->
+  <div class="drawer-backdrop" id="adminDrawer" role="dialog" aria-modal="true" aria-label="Manage Zyrohealthcare Store">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h3>Manage Zyrohealthcare</h3>
+          <div style="font-size:12px; color:#9fd4cc;">Update stock, slots, pricing, or license details.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="store.html" target="_blank" rel="noopener" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.22);">User View ↗</a>
+          <button type="button" class="icon-btn" id="closeAdminBtn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);">✕</button>
+        </div>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab active" data-tab="stock">Stock &amp; Slots</button>
+        <button type="button" class="drawer-tab" data-tab="add">Add Medicine</button>
+        <button type="button" class="drawer-tab" data-tab="store">Store Info</button>
+        <button type="button" class="drawer-tab" data-tab="leads">Requests (<span id="leadsCount">0</span>)</button>
+      </div>
+      <div class="drawer-body" id="adminDrawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="qr.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
